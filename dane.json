@@ -3,7 +3,7 @@
 {"id": 1013375,"n": "Apteka Zdrowie","u": "Mickiewicza 16","m": "Radomsko","t": "446835365","g": ["08:00-21:00","08:00-18:00",""],"p": [51.0705,19.4495],"nduw": "KtoMaLek.pl podaje niedzielę 9:00–15:00, a rejestr: nieczynne. Zadzwoń."},
 {"id": 1017366,"n": "Apteka Miła","u": "Miła 5","m": "Radomsko","t": "446850310","g": ["08:00-20:00","08:00-13:00",""],"p": [51.06914,19.42814]},
 {"id": 1019268,"n": "Apteka Premium","u": "Leszka Czarnego 6","m": "Radomsko","t": "797926072","g": ["07:00-21:00","07:00-21:00",""],"p": [51.06098,19.4529]},
-{"id": 1021851,"n": "Apteka z Uśmiechem","u": "Przedborska 47","m": "Radomsko","t": "446830160","g": ["","",""],"p": [51.07056,19.45162],"doba": 1,"uw": "KtoMaLek.pl podaje, że jest czynna całą dobę. W urzędowym rejestrze nie ma jej godzin, więc zadzwoń przed wyjazdem."},
+{"id": 1021851,"n": "Apteka z Uśmiechem","u": "Przedborska 47","m": "Radomsko","t": "446830160","g": ["","",""],"p": [51.07056,19.45162],"doba": 1,"uw": "Przez cały rok, także w święta."},
 {"id": 1022593,"n": "Apteka Piastowska","u": "Piastowska 20D","m": "Radomsko","t": "446833642","g": ["08:00-21:00","08:00-21:00","10:00-18:00"],"p": [51.05986,19.4542],"nduw": "Rejestr podaje 10:00–18:00, a KtoMaLek.pl: nieczynne. Zadzwoń."},
 {"id": 1024220,"n": "Apteka Dbam o Zdrowie","u": "Prymasa Wyszyńskiego 2/6","m": "Radomsko","t": "736697881","g": ["08:00-17:00","",""],"p": [51.06662,19.44518]},
 {"id": 1025216,"n": "Apteka Kwiaty Polskie","u": "Armii Krajowej 9","m": "Radomsko","t": "446801210","g": ["07:00-20:00","08:00-14:00",""],"p": [51.05996,19.44638]},

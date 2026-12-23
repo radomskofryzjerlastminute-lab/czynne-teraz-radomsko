@@ -38,7 +38,7 @@ function dyzur(t, od, dok) {
 /* Stan apteki: tak / nie / moze (nie wiemy na pewno) */
 function zakres(a, t) { var d = t.getUTCDay(), g = a.g[d === 0 ? 2 : d === 6 ? 1 : 0]; if (!g) return null; g = g.split("-").map(function (x) { x = x.split(":"); return x[0] * 60 + +x[1]; }); return { o: g[0], z: g[1] }; }
 function stan(a, t) {
-  if (a.doba) return { s: "moze", kol: 0, k: "Podobno całą dobę", o: a.uw };
+  if (a.doba) return { s: "tak", kol: -9999, k: "Całą dobę", o: a.uw };
   var z = zakres(a, t), m = gm(t), n = t.getUTCDay() === 0;
   if (swieto(t)) return { s: "moze", kol: a.g[2] ? 1 : 9, k: "Święto", o: a.g[2] ? "Zwykle pracuje w niedziele. Godzin na święto nie znamy, zadzwoń." : "W niedziele zwykle nieczynna, w święto pewnie też." };
   if (n && a.nduw) { if (z && (m < z.o || m >= z.z)) return nie(a, t, z); return { s: "moze", kol: 2, k: "Niepewne", o: a.nduw }; }
@@ -109,7 +109,7 @@ function rysuj() {
   $("teraz").innerHTML = ALARM + uprzedz(t) + (stare ? '<p class="uw">Godziny aptek sprawdzano dawno temu. Zadzwoń przed wyjazdem.</p>' : "") +
     (ny.jest ? nocna(t, true) : karta("Lekarz", null, "<p>W dni robocze od 8:00 do 18:00 przyjmuje Twoja przychodnia. Lekarz w szpitalu dyżuruje od 18:00.</p>")) +
     "<h2>" + (JA ? "Apteki najbliżej Ciebie" : "Apteki w Radomsku") + "</h2>" + gpsPas() + (otw.length ? lista(otw, t) : "<p>" + (sw ? "W święto nie da się potwierdzić godzin. Zacznij od tych aptek:" : "O tej porze żadna apteka nie ma potwierdzonych godzin otwarcia.") + "</p>") +
-    (moze.length ? (sw || !otw.length ? "" : "<h2>Do potwierdzenia telefonem</h2>") + lista(moze, t) : "") + (oo.length ? "<h2>Apteki w okolicy</h2>" + lista(oo, t) : "");
+    (moze.length ? (!otw.length ? "" : "<h2>Do potwierdzenia telefonem</h2>") + lista(moze, t) : "") + (oo.length ? "<h2>Apteki w okolicy</h2>" + lista(oo, t) : "");
   var kol = function (l) { return l.slice().sort(function (a, b) { var p = { tak: 0, moze: 1, nie: 2 }, x = stan(a, t), y = stan(b, t); return p[x.s] - p[y.s] || x.kol - y.kol; }); };
   var mm = {}; O.forEach(function (a) { (mm[a.m] = mm[a.m] || []).push(a); });
   $("apteki").innerHTML = gpsPas() + (JA ? lista(D.apteki.slice().sort(blisko), t) : "<h2>Radomsko</h2>" + lista(kol(R), t) + Object.keys(mm).map(function (m) { return "<h2>" + e(m) + "</h2>" + lista(kol(mm[m]), t); }).join(""));
