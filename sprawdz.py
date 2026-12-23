@@ -22,10 +22,12 @@ def porownaj(mamy, pobierz=pobierz):
     for m in MIASTA:
         j = pobierz("search?" + urllib.parse.urlencode({"page": 0, "size": 100, "sortField": "dateOfChanged", "sortDirection": "DESC", "pharmacyCity": m}))
         for a in next(iter(j.values()), []):
-            if (a.get("pharmacyStatus") or {}).get("code") == "AKTYWNA" and (a.get("pharmacyGenre") or {}).get("code") != "APTEKA_SZPITALNA" and (a.get("address") or {}).get("district") == "radomszczański": akt[a["originId"]] = a
+            if (a.get("pharmacyStatus") or {}).get("code") == "AKTYWNA" and (a.get("pharmacyGenre") or {}).get("code") != "APTEKA_SZPITALNA": akt[a["originId"]] = a
     if len(akt) < 20: return ["Rejestr zwrócił tylko %d aptek. Sprawdź ręcznie, czy nie zmienił się adres danych." % len(akt)]
     for i, a in akt.items():
-        if i not in mamy: zm.append("Nowa apteka: %s, %s %s, %s (id %d)" % (a.get("name") or "bez nazwy", a["address"].get("street") or "", a["address"].get("homeNumber") or "", a["address"].get("city"), i))
+        if i in mamy: continue
+        x = pobierz("%d/publicview" % i).get("address") or {}   # powiat jest tylko w szczegółach, nie na liście
+        if x.get("district") == "radomszczański": zm.append("Nowa apteka: %s, %s %s, %s (id %d)" % (a.get("name") or "bez nazwy", x.get("street") or "", x.get("homeNumber") or "", x.get("city"), i))
     for i, b in mamy.items():
         op = "%s, %s, %s" % (b["n"], b["u"], b["m"])
         if i not in akt: zm.append("Nie jest już aktywna w rejestrze: " + op); continue
