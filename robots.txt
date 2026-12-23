@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://czynne.radomskolastminute.pl/sitemap.xml
