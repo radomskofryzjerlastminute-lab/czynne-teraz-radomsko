@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikona-180.png">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><div class="sr"><img src="ikona.svg" width="52" height="52" alt=""><div><h1>Czynne teraz</h1><p>Radomsko i okolice</p></div><time id="zegar"></time></div></header>
@@ -27,6 +27,8 @@
   <section id="lekarz" hidden></section>
   <section id="wet" hidden></section>
   <section id="pomoc" hidden>
+    <h2>Zobacz, jak to działa</h2>
+    <video id="film" src="film.mp4" poster="film.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="Film: jak działa Czynne teraz" style="display:block;width:100%;max-width:270px;height:auto;border-radius:18px;background:#123f6d"></video>
     <h2>Skąd są dane</h2>
     <p><b>Apteki:</b> <a href="https://rejestry.ezdrowie.gov.pl/ra/search/public" target="_blank" rel="noopener">Rejestr Aptek</a> (Centrum e-Zdrowia), stan na <span id="stan"></span>. Gdzie inne źródło podaje co innego, piszemy o tym przy aptece.</p>
     <p><b>Lekarz w nocy i SOR:</b> strona <a href="https://szpitalradomsko.pl/nocna-i-swiateczna-opieka-zdrowotna/" target="_blank" rel="noopener">szpitala w Radomsku</a>. <b>Dentysta:</b> wykaz dyżurów NFZ.</p>
@@ -42,6 +44,7 @@
     <p class="cicho">Aplikacja nieoficjalna, niezwiązana ze szpitalem, NFZ ani aptekami. Nie zastępuje porady lekarza. Twoje położenie służy tylko do policzenia odległości i nie wychodzi z telefonu. „Dojazd” otwiera Mapy Google. Współrzędne adresów: © autorzy <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
   </section>
 </main>
-<script src="app.js?v=1"></script>
+<script>/* film milknie po zmianie zakładki */document.addEventListener("click",function(){setTimeout(function(){var f=document.getElementById("film");if(f&&!f.offsetParent&&!f.paused)f.pause();},50);});</script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
