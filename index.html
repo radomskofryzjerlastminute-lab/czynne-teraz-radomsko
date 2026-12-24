@@ -15,11 +15,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikona-180.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header><div class="sr"><img src="ikona.svg" width="52" height="52" alt=""><div><h1>Czynne teraz</h1><p>Radomsko i okolice</p></div><time id="zegar"></time></div></header>
-<nav aria-label="Zakładki"><button type="button" data-v="teraz">Teraz</button><button type="button" data-v="apteki">Apteki</button><button type="button" data-v="lekarz">Lekarz</button><button type="button" data-v="wet">Zwierzęta</button><button type="button" data-v="pomoc">Pomoc</button></nav>
+<nav aria-label="Zakładki"><button type="button" data-v="teraz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>Teraz</button><button type="button" data-v="apteki"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>Apteki</button><button type="button" data-v="lekarz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H4v5a5 5 0 0 0 10 0V3h-2M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/></svg>Lekarz</button><button type="button" data-v="wet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c3 0 6 3.500 6 6.300 0 2.500-3 2.700-6 1.700-3 1-6 .8-6-1.700C6 15.500 9 12 12 12z"/><circle cx="5" cy="10.500" r="1.700"/><circle cx="19" cy="10.500" r="1.700"/><circle cx="9" cy="6" r="1.700"/><circle cx="15" cy="6" r="1.700"/></svg>Zwierzęta</button><button type="button" data-v="pomoc"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.1"/></svg>Pomoc</button></nav>
 <main>
   <noscript><p>Do działania potrzebny jest włączony JavaScript. W razie zagrożenia życia dzwoń: 112 lub 999.</p></noscript>
   <section id="teraz" hidden></section>
@@ -45,6 +45,7 @@
   </section>
 </main>
 <script>/* film milknie po zmianie zakładki */document.addEventListener("click",function(){setTimeout(function(){var f=document.getElementById("film");if(f&&!f.offsetParent&&!f.paused)f.pause();},50);});</script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
+<script src="dodaj.js"></script>
 </body>
 </html>

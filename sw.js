@@ -1,6 +1,6 @@
 // Praca offline. Po każdej zmianie plików podnieś numer w CACHE i ?v= tutaj oraz w index.html.
-var CACHE = "czynne-v3";
-var PLIKI = ["./", "style.css?v=3", "app.js?v=3", "dane.json", "manifest.webmanifest", "ikona.svg", "ikona-192.png",
+var CACHE = "czynne-v4";
+var PLIKI = ["./", "dodaj.js", "style.css?v=4", "app.js?v=4", "dane.json", "manifest.webmanifest", "ikona.svg", "ikona-192.png",
   "font-poppins-latin-500.woff2", "font-poppins-latin-700.woff2", "font-poppins-latin-ext-500.woff2", "font-poppins-latin-ext-700.woff2"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PLIKI); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf("czynne-") === 0 && x !== CACHE; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
