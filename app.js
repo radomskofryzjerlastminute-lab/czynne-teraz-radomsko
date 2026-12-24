@@ -110,7 +110,7 @@ function rysuj() {
   var stare = (t - new Date(D.sprawdzono + "T00:00Z")) / DOBA > 60;
   if (JA) { otw = jaki(D.apteki, "tak"); moze = jaki(D.apteki, "moze"); oo = []; }
   var ot = {}; document.querySelectorAll("details[data-id][open]").forEach(function (x) { ot[x.closest("section").id + x.dataset.id] = 1; });
-  $("teraz").innerHTML = ALARM + uprzedz(t) + (stare ? '<p class="uw">Godziny aptek sprawdzano dawno temu. Zadzwoń przed wyjazdem.</p>' : "") +
+  $("terAlarm").innerHTML || ($("terAlarm").innerHTML = ALARM); $("terLista").innerHTML = uprzedz(t) + (stare ? '<p class="uw">Godziny aptek sprawdzano dawno temu. Zadzwoń przed wyjazdem.</p>' : "") +
     (ny.jest ? nocna(t, true) : karta("Lekarz", null, "<p>Do 18:00 Twoja przychodnia. Potem szpital.</p>", "lekarz")) +
     '<div class="nag"><h2>' + IK.apteka + (JA ? "Najbliższe apteki" : "Apteki") + "</h2>" + gpsPas() + "</div>" + (otw.length ? lista(otw, t) : "<p>" + (sw ? "W święto zacznij od tych aptek:" : "Teraz żadna apteka nie ma potwierdzonych godzin otwarcia.") + "</p>") +
     (moze.length ? (!otw.length ? "" : "<h2>Do potwierdzenia telefonem</h2>") + lista(moze, t) : "") + (oo.length ? "<h2>Apteki w okolicy</h2>" + lista(oo, t) : "");
